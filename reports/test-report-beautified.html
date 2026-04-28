@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mPower Performance Test Report</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #162033;
+      --muted: #55627a;
+      --accent: #0f62fe;
+      --good: #198754;
+      --warn: #ff8c00;
+      --bad: #d7263d;
+      --border: #d8e0ee;
+      --shadow: 0 10px 24px rgba(16, 28, 52, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #eaf1ff 0%, transparent 40%),
+        radial-gradient(circle at 90% 0%, #e9fff3 0%, transparent 32%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 16px 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f62fe, #0b4eca);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.95;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .metric {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 8px 0 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .bad {
+      background: #ffe8ec;
+      color: var(--bad);
+    }
+
+    .warn {
+      background: #fff3e2;
+      color: #9c5800;
+    }
+
+    .good {
+      background: #e6f7ee;
+      color: var(--good);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f7faff;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 12px;
+    }
+
+    .bar {
+      position: relative;
+      height: 12px;
+      background: #eef2f8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff5a6b, #d7263d);
+      width: 100%;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>mPower Load Test Report</h1>
+      <p>Understandable summary of the latest Artillery execution with findings, risks, and next actions.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <span class="pill bad">Overall Status</span>
+        <div class="metric">Failed</div>
+        <div class="muted">All sampled responses returned unauthorized status.</div>
+      </article>
+      <article class="card">
+        <span class="pill warn">Traffic</span>
+        <div class="metric">~10 req/sec</div>
+        <div class="muted">Steady throughput during the sampled period.</div>
+      </article>
+      <article class="card">
+        <span class="pill bad">Auth Errors</span>
+        <div class="metric">401: 100%</div>
+        <div class="muted">Every response in sampled windows was 401.</div>
+      </article>
+      <article class="card">
+        <span class="pill good">Latency</span>
+        <div class="metric">4.2 to 4.7 ms</div>
+        <div class="muted">Fast response time, but on failed responses only.</div>
+      </article>
+    </section>
+
+    <section class="two-col section">
+      <article class="card">
+        <h2>Executive Summary</h2>
+        <ul>
+          <li>Load generation is working and sustained around 10 requests per second.</li>
+          <li>Application returned HTTP 401 for all sampled requests, so functional success rate is 0%.</li>
+          <li>Scenario capture step failed because expected fields were not present in unauthorized responses.</li>
+          <li>Latency appears low, but these timings are for error responses and do not represent real successful flow performance.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Failure Ratio</h2>
+        <div class="muted">Sampled windows from recent run</div>
+        <div class="bar" aria-label="Failure ratio">
+          <div class="fill"></div>
+        </div>
+        <div class="muted" style="margin-top: 8px;">100% failed virtual users in shown intervals.</div>
+      </article>
+    </section>
+
+    <section class="card section">
+      <h2>Key Metrics Snapshot</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Observed</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Request rate</td>
+            <td>Approximately 10 requests/sec</td>
+            <td>Load profile is active and stable.</td>
+          </tr>
+          <tr>
+            <td>Requests per interval</td>
+            <td>49 to 100 (around 10s windows)</td>
+            <td>Expected variation during phase transitions.</td>
+          </tr>
+          <tr>
+            <td>HTTP status distribution</td>
+            <td>401 only</td>
+            <td>Authentication or session setup missing/invalid.</td>
+          </tr>
+          <tr>
+            <td>Scenario capture</td>
+            <td>Failed capture or match</td>
+            <td>Response payload does not match capture rules on error responses.</td>
+          </tr>
+          <tr>
+            <td>Mean response time</td>
+            <td>4.2 to 4.7 ms</td>
+            <td>Fast error path, not representative of business success path.</td>
+          </tr>
+          <tr>
+            <td>P95 response time</td>
+            <td>5 to 8.9 ms</td>
+            <td>Consistently low while unauthorized.</td>
+          </tr>
+          <tr>
+            <td>P99 response time</td>
+            <td>7.9 to 16 ms</td>
+            <td>Occasional tail spikes even on failed responses.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card section">
+      <h2>Root Cause Analysis</h2>
+      <ul>
+        <li>Primary blocker: missing or invalid auth header/token for the target endpoint.</li>
+        <li>Secondary issue: capture assertion expects fields from success payload, but receives unauthorized payload.</li>
+        <li>Outcome: throughput test ran, but business transaction did not execute successfully.</li>
+      </ul>
+    </section>
+
+    <section class="card section">
+      <h2>Recommended Next Steps</h2>
+      <ul>
+        <li>Add required authentication headers (or token generation step) before the POST request.</li>
+        <li>Temporarily log response body for failed requests to validate exact error schema.</li>
+        <li>Update capture conditions to run only when status code is 200 or expected success code.</li>
+        <li>Re-run baseline test and compare: success rate, p95, and p99 on successful responses.</li>
+      </ul>
+    </section>
+
+    <p class="footer">Report source: most recent terminal metrics from Artillery run in this workspace.</p>
+  </div>
+</body>
+</html>

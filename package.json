@@ -1,0 +1,20 @@
+{
+  "name": "mpower",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "perf:run": "D:\\npm-global\\artillery.cmd run .\\artillery_registration_loadtest.yml --output .\\reports\\artillery-last-run.json",
+    "perf:report": "D:\\npm-global\\artillery.cmd report .\\reports\\artillery-last-run.json --output .\\reports\\artillery-last-run.html",
+    "perf:test": "npm run perf:run; npm run perf:report",
+    "perf:test:ts": "node .\\scripts\\run-artillery-timestamped.js",
+    "perf:ladder": "node .\\scripts\\run-vu-ladder.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0"
+  }
+}

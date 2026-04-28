@@ -1,0 +1,24 @@
+config:
+  target: "https://stage.mpower.in"
+  processor: "../../artillery_processor.js"
+  phases:
+    - duration: 1
+      arrivalCount: 25
+      name: "Only 25 VUs"
+  defaults:
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+
+scenarios:
+  - name: "Get Consumer Data"
+    flow:
+      - function: "generatePayload"
+      - post:
+          url: "/csc/rest/CSRegistration/getConsData"
+          json: "{{ payload }}"
+          beforeRequest: "setAuthHeader"
+          afterResponse: "logFailure"
+          capture:
+            - json: "responseCode"
+              as: "responseCode"

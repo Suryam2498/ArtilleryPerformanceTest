@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mPower Performance Report - Last Successful Execution</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --panel: #ffffff;
+      --ink: #122033;
+      --muted: #5a6b81;
+      --line: #d9e2ef;
+      --blue: #0a66c2;
+      --green: #1e9e63;
+      --amber: #cc8a00;
+      --red: #d64550;
+      --shadow: 0 14px 30px rgba(10, 28, 56, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, #e8f1ff 0%, transparent 40%),
+        radial-gradient(circle at 100% 10%, #ebfff4 0%, transparent 32%),
+        var(--bg);
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 28px auto;
+      padding: 0 16px 30px;
+    }
+
+    .hero {
+      background: linear-gradient(130deg, #0f4ca1 0%, #0b67cf 55%, #2f83db 100%);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      letter-spacing: 0.2px;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.95;
+    }
+
+    .grid4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+    }
+
+    .value {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .help {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .ok {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+
+    .chart-wrap {
+      height: 260px;
+      position: relative;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fcfdff, #f7faff);
+      border: 1px solid #ebf0f7;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f7faff;
+    }
+
+    ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    .foot {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 980px) {
+      .grid4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>mPower Load Test Report</h1>
+      <p>Last successful execution summary (5 virtual users) with visual graphs and plain-language interpretation.</p>
+    </section>
+
+    <section class="grid4">
+      <article class="card">
+        <div class="label">Overall Result</div>
+        <div class="value ok">PASS</div>
+        <div class="help">All virtual users completed successfully.</div>
+      </article>
+      <article class="card">
+        <div class="label">HTTP Success</div>
+        <div class="value">5 / 5</div>
+        <div class="help">100% of requests returned HTTP 200.</div>
+      </article>
+      <article class="card">
+        <div class="label">Mean Latency</div>
+        <div class="value">17.8 ms</div>
+        <div class="help">Fast and stable for this small load.</div>
+      </article>
+      <article class="card">
+        <div class="label">Total Runtime</div>
+        <div class="value">2 sec</div>
+        <div class="help">Single short burst execution.</div>
+      </article>
+    </section>
+
+    <section class="grid2">
+      <article class="card">
+        <h2>Status Code Distribution</h2>
+        <div class="chart-wrap">
+          <canvas id="statusChart"></canvas>
+        </div>
+        <div class="kpi-row">
+          <span>Requests</span>
+          <strong>5</strong>
+        </div>
+        <div class="kpi-row">
+          <span>Failed VUs</span>
+          <strong>0</strong>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Response Time Profile</h2>
+        <div class="chart-wrap">
+          <canvas id="latencyChart"></canvas>
+        </div>
+        <div class="kpi-row">
+          <span>Min / Max</span>
+          <strong>15 ms / 22 ms</strong>
+        </div>
+        <div class="kpi-row">
+          <span>P95 / P99</span>
+          <strong>18 ms / 18 ms</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid2">
+      <article class="card">
+        <h2>Session Length Metrics (ms)</h2>
+        <div class="chart-wrap">
+          <canvas id="sessionChart"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>What This Means</h2>
+        <ul>
+          <li>The API endpoint handled the 5-user burst without failures.</li>
+          <li>Latency stayed low and consistent, with very tight percentile spread.</li>
+          <li>The run validates authentication and payload format for baseline traffic.</li>
+          <li>This report is a functional baseline. Next step is controlled ramp testing.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Metrics Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Value</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>http.codes.200</td>
+            <td>5</td>
+            <td>All responses successful.</td>
+          </tr>
+          <tr>
+            <td>http.requests</td>
+            <td>5</td>
+            <td>Matches configured virtual users for this run.</td>
+          </tr>
+          <tr>
+            <td>http.response_time.mean</td>
+            <td>17.8 ms</td>
+            <td>Fast response under current low load.</td>
+          </tr>
+          <tr>
+            <td>http.response_time.p95</td>
+            <td>18 ms</td>
+            <td>Tail latency is well controlled.</td>
+          </tr>
+          <tr>
+            <td>vusers.completed</td>
+            <td>5</td>
+            <td>Scenario completed successfully for all users.</td>
+          </tr>
+          <tr>
+            <td>vusers.failed</td>
+            <td>0</td>
+            <td>No functional errors in this execution.</td>
+          </tr>
+          <tr>
+            <td>http.downloaded_bytes</td>
+            <td>18,294</td>
+            <td>Valid payload responses returned from API.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="foot">Data source: last successful Artillery run summary at 11:41:43 (+0530), run id: t36x4_azrjj8zdtj7xc6k53fwz8gzneh54n_9p3g.</p>
+    </section>
+  </div>
+
+  <script>
+    function drawBarChart(canvasId, labels, values, color, maxValue) {
+      const c = document.getElementById(canvasId);
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth;
+      const h = c.clientHeight;
+      c.width = Math.floor(w * dpr);
+      c.height = Math.floor(h * dpr);
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const pad = { top: 20, right: 14, bottom: 42, left: 42 };
+      const cw = w - pad.left - pad.right;
+      const ch = h - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = '#d9e2ef';
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i <= 5; i++) {
+        const y = pad.top + (ch * i / 5);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#5a6b81';
+      ctx.font = '12px Segoe UI';
+      const n = values.length;
+      const barSpace = cw / n;
+      const barW = Math.min(42, barSpace * 0.58);
+
+      for (let i = 0; i < n; i++) {
+        const v = values[i];
+        const x = pad.left + i * barSpace + (barSpace - barW) / 2;
+        const bh = (v / maxValue) * ch;
+        const y = pad.top + ch - bh;
+
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, barW, bh);
+
+        ctx.fillStyle = '#122033';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(v), x + barW / 2, y - 6);
+
+        ctx.fillStyle = '#5a6b81';
+        ctx.fillText(labels[i], x + barW / 2, h - 15);
+      }
+
+      ctx.fillStyle = '#5a6b81';
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 5; i++) {
+        const val = Math.round(maxValue - (maxValue * i / 5));
+        const y = pad.top + (ch * i / 5) + 4;
+        ctx.fillText(String(val), pad.left - 8, y);
+      }
+    }
+
+    function drawDonut(canvasId, success, failed) {
+      const c = document.getElementById(canvasId);
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth;
+      const h = c.clientHeight;
+      c.width = Math.floor(w * dpr);
+      c.height = Math.floor(h * dpr);
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = Math.min(w, h) * 0.28;
+      const total = success + failed;
+      const successAngle = total === 0 ? 0 : (Math.PI * 2 * success / total);
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = '#f2d5d8';
+      ctx.lineWidth = 28;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + successAngle);
+      ctx.strokeStyle = '#1e9e63';
+      ctx.lineWidth = 28;
+      ctx.stroke();
+
+      ctx.fillStyle = '#122033';
+      ctx.textAlign = 'center';
+      ctx.font = '700 22px Segoe UI';
+      ctx.fillText(success + '/' + total, cx, cy + 8);
+
+      ctx.font = '13px Segoe UI';
+      ctx.fillStyle = '#5a6b81';
+      ctx.fillText('HTTP 200 Success', cx, cy + 30);
+
+      ctx.fillStyle = '#1e9e63';
+      ctx.fillRect(20, h - 34, 14, 14);
+      ctx.fillStyle = '#122033';
+      ctx.font = '12px Segoe UI';
+      ctx.textAlign = 'left';
+      ctx.fillText('2xx: ' + success, 40, h - 22);
+
+      ctx.fillStyle = '#d64550';
+      ctx.fillRect(110, h - 34, 14, 14);
+      ctx.fillStyle = '#122033';
+      ctx.fillText('Errors: ' + failed, 130, h - 22);
+    }
+
+    drawDonut('statusChart', 5, 0);
+    drawBarChart('latencyChart', ['Min', 'Mean', 'P95', 'P99', 'Max'], [15, 17.8, 18, 18, 22], '#0a66c2', 24);
+    drawBarChart('sessionChart', ['Min', 'Mean', 'Median', 'P95', 'Max'], [30.4, 44.9, 40.9, 43.4, 76.5], '#cc8a00', 80);
+
+    window.addEventListener('resize', () => {
+      drawDonut('statusChart', 5, 0);
+      drawBarChart('latencyChart', ['Min', 'Mean', 'P95', 'P99', 'Max'], [15, 17.8, 18, 18, 22], '#0a66c2', 24);
+      drawBarChart('sessionChart', ['Min', 'Mean', 'Median', 'P95', 'Max'], [30.4, 44.9, 40.9, 43.4, 76.5], '#cc8a00', 80);
+    });
+  </script>
+</body>
+</html>
